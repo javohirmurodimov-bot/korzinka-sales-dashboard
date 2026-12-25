@@ -3,7 +3,7 @@
 Supermarket tarmog'i uchun savdo, assortiment va xodimlar tahlili (2023–2025).
 
 > **O'quv loyihasi.** Korzinka'ning rasmiy hisoboti emas; data sintetik. Nom va logotip egasiga tegishli.
-Hisobot `KORZINKA_TZ.docx` bo'yicha qurilgan: 3 sahifa (Overview · Products · Employees),
+Hisobot texnik topshiriq boʻyicha qurilgan: 3 sahifa (Overview · Products · Employees),
 KPI card, line chart, Field Parameter, bookmark.
 
 ## Fayllar

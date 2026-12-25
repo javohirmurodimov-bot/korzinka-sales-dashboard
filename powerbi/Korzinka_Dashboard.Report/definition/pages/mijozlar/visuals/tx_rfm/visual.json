@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "tx_rfm",
+  "position": {
+    "x": 944,
+    "y": 374,
+    "z": 1600,
+    "width": 952,
+    "height": 100,
+    "tabOrder": 1600
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Xulosa: ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "11pt",
+                      "color": "#1F2A37"
+                    }
+                  },
+                  {
+                    "value": "\"Xavf ostida\" — 529 mijoz: ilgari tez-tez kelgan (o'rtacha 7 tashrif), lekin 265 kundan beri xarid qilmagan; kartali tushumning 15,5% i. Qaytarish kampaniyasi (SMS, shaxsiy chegirma) birinchi navbatda shularga. Chempionlar (733) — 25,6% tushum: ularni ushlab qolish.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1F2A37"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EAF2FB'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

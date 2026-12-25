@@ -1,0 +1,135 @@
+table DimMijoz
+	lineageTag: 1d986590-710f-4ab7-82fc-c2abe689bf8d
+
+	column MijozID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: be8c855d-a602-4d60-8028-f80e8a30d8ff
+		summarizeBy: none
+		sourceColumn: MijozID
+
+		annotation SummarizationSetBy = User
+
+	column MijozTuri
+		dataType: string
+		lineageTag: 74ceab87-90d0-4bee-bd2b-3d28d2dcdfe2
+		summarizeBy: none
+		sourceColumn: MijozTuri
+
+		annotation SummarizationSetBy = User
+
+	column Shahar
+		dataType: string
+		lineageTag: 19ecab08-54dc-4737-a970-e4de885f53ab
+		summarizeBy: none
+		sourceColumn: Shahar
+
+		annotation SummarizationSetBy = User
+
+	column 'Birinchi Xarid' = CALCULATE ( MIN ( FactSotuv[Sana] ) )
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 797dc77d-2e7f-4f1a-a029-01e8e4892eb9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'RFM Oxirgi Xarid (kun)' =
+			-- Recency: oxirgi xariddan data oxirigacha (2025-12-31) o'tgan kunlar
+			VAR _oxirgi = CALCULATE ( MAX ( FactSotuv[Sana] ) )
+			RETURN IF ( NOT ISBLANK ( _oxirgi ), DATEDIFF ( _oxirgi, MAX ( DimSana[Sana] ), DAY ) )
+		dataType: int64
+		formatString: 0
+		lineageTag: fdab41b6-999c-4c8e-ba51-0d94ff5474a7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'RFM Tashriflar' = CALCULATE ( DISTINCTCOUNT ( FactSotuv[ChekID] ) )
+		dataType: int64
+		formatString: 0
+		lineageTag: cf970385-4fe9-4c59-9f52-c3cbc8701189
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'RFM R Ball' =
+			-- 1..5 kvintil; faqat kartali mijozlar (Kartasiz chiqarilgan)
+			VAR _r = DimMijoz[RFM Oxirgi Xarid (kun)]
+			VAR _baza = FILTER ( ALL ( DimMijoz ), DimMijoz[MijozTuri] <> "Kartasiz" && NOT ISBLANK ( DimMijoz[RFM Tashriflar] ) )
+			VAR _n = COUNTROWS ( _baza )
+			VAR _rank = COUNTROWS ( FILTER ( _baza, DimMijoz[RFM Oxirgi Xarid (kun)] > _r ) ) + 1
+			RETURN IF ( DimMijoz[MijozTuri] <> "Kartasiz" && NOT ISBLANK ( _r ), ROUNDUP ( _rank / _n * 5, 0 ) )
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b7d71ec7-3613-4e49-ae11-ce39eccca169
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'RFM F Ball' =
+			VAR _f = DimMijoz[RFM Tashriflar]
+			VAR _baza = FILTER ( ALL ( DimMijoz ), DimMijoz[MijozTuri] <> "Kartasiz" && NOT ISBLANK ( DimMijoz[RFM Tashriflar] ) )
+			VAR _n = COUNTROWS ( _baza )
+			VAR _rank = COUNTROWS ( FILTER ( _baza, DimMijoz[RFM Tashriflar] < _f ) ) + 1
+			RETURN IF ( DimMijoz[MijozTuri] <> "Kartasiz" && NOT ISBLANK ( _f ), ROUNDUP ( _rank / _n * 5, 0 ) )
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a94136a9-cdce-4c69-902c-049ab0a2c508
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'RFM Segment Tartib' =
+			VAR _r = DimMijoz[RFM R Ball]
+			VAR _f = DimMijoz[RFM F Ball]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _r ), BLANK (),
+			        _r >= 4 && _f >= 4, 1,
+			        _r >= 3 && _f >= 3, 2,
+			        _r >= 3, 3,
+			        _f >= 3, 4,
+			        5
+			    )
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 67c8e8f4-2f1e-445a-9394-0f788952d035
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'RFM Segment' =
+			SWITCH (
+			    DimMijoz[RFM Segment Tartib],
+			    1, "Chempionlar",
+			    2, "Sodiq",
+			    3, "Istiqbolli",
+			    4, "Xavf ostida",
+			    5, "Yo'qotilgan"
+			)
+		dataType: string
+		lineageTag: 176a5910-cdd9-4407-ab55-bbdcb8cafdba
+		summarizeBy: none
+		sortByColumn: 'RFM Segment Tartib'
+
+		annotation SummarizationSetBy = User
+
+	partition DimMijoz = m
+		mode: import
+		source =
+				let
+				    Manba = Excel.Workbook ( File.Contents ( FaylYoli ), null, true ),
+				    Varaq = Manba{[Item = "DimMijoz", Kind = "Sheet"]}[Data],
+				    Sarlavha = Table.PromoteHeaders ( Varaq, [PromoteAllScalars = true] ),
+				    Turlar = Table.TransformColumnTypes ( Sarlavha, {{"MijozID", Int64.Type}, {"MijozTuri", type text}, {"Shahar", type text}} )
+				in
+				    Turlar
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,28 @@
+table 'Ko''prik Bosqich'
+	lineageTag: 415064ba-bde7-4133-97a6-d3a6880f1597
+
+	column Bosqich
+		dataType: string
+		lineageTag: 57a54920-03fc-4fb2-bd64-01763e34a4f5
+		summarizeBy: none
+		sourceColumn: [Bosqich]
+		sortByColumn: Tartib
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tartib
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 54fb0d2c-e227-47eb-8bb1-9b5917e7799e
+		summarizeBy: none
+		sourceColumn: [Tartib]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Ko''prik Bosqich' = calculated
+		mode: import
+		source = DATATABLE ( "Bosqich", STRING, "Tartib", INTEGER, { { "O'tgan yil tushumi", 1 }, { "Cheklar soni effekti", 2 }, { "O'rtacha chek effekti", 3 } } )
+
+	annotation PBI_Id = 8ddc9ae2ea2546fa9eb9f86c07b8e380
+

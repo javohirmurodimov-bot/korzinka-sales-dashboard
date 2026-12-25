@@ -1,0 +1,93 @@
+table DimMahsulot
+	lineageTag: ae0d891c-bdd9-4341-b4f0-9cceef8e0772
+
+	column MahsulotID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ceaf8e32-a9fb-4d2a-a3b6-eb2487bc9dc3
+		summarizeBy: none
+		sourceColumn: MahsulotID
+
+		annotation SummarizationSetBy = User
+
+	column MahsulotNomi
+		dataType: string
+		lineageTag: c569867d-a9e0-4b0d-a78b-a617f8669a71
+		summarizeBy: none
+		sourceColumn: MahsulotNomi
+
+		annotation SummarizationSetBy = User
+
+	column Kategoriya
+		dataType: string
+		lineageTag: 9528d511-96e1-4616-96ae-4f0f9545ec3e
+		summarizeBy: none
+		sourceColumn: Kategoriya
+
+		annotation SummarizationSetBy = User
+
+	column Brend
+		dataType: string
+		lineageTag: 35e139c0-46e7-453a-878b-34db09ca857e
+		summarizeBy: none
+		sourceColumn: Brend
+
+		annotation SummarizationSetBy = User
+
+	column Birlik
+		dataType: string
+		lineageTag: 4b6149ca-9bab-4621-b3e8-d63f99458387
+		summarizeBy: none
+		sourceColumn: Birlik
+
+		annotation SummarizationSetBy = User
+
+	column Narx
+		dataType: int64
+		formatString: #,0
+		lineageTag: 986c7f6d-bf86-4874-873f-292e46c981c0
+		summarizeBy: none
+		sourceColumn: Narx
+
+		annotation SummarizationSetBy = User
+
+	column Tannarx
+		dataType: int64
+		formatString: #,0
+		lineageTag: ab63368b-128c-4b14-8ede-5ab256240510
+		summarizeBy: none
+		sourceColumn: Tannarx
+
+		annotation SummarizationSetBy = User
+
+	column 'ABC Sinf' =
+			-- Pareto: tovarlar tushum bo'yicha kamayish tartibida; jamg'arma ulush <=80% A, <=95% B, qolgani C
+			VAR _s = CALCULATE ( SUM ( FactSotuv[JamiSumma] ) )
+			VAR _jami = CALCULATE ( SUM ( FactSotuv[JamiSumma] ), ALL ( DimMahsulot ) )
+			VAR _oldingi =
+			    SUMX (
+			        FILTER ( ALL ( DimMahsulot ), CALCULATE ( SUM ( FactSotuv[JamiSumma] ) ) > _s ),
+			        CALCULATE ( SUM ( FactSotuv[JamiSumma] ) )
+			    )
+			VAR _ulush = DIVIDE ( _oldingi + _s, _jami )
+			RETURN SWITCH ( TRUE (), _ulush <= 0.8, "A", _ulush <= 0.95, "B", "C" )
+		dataType: string
+		lineageTag: 9a0da722-9c96-4bf3-ac3d-836721e5f8c2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	partition DimMahsulot = m
+		mode: import
+		source =
+				let
+				    Manba = Excel.Workbook ( File.Contents ( FaylYoli ), null, true ),
+				    Varaq = Manba{[Item = "DimMahsulot", Kind = "Sheet"]}[Data],
+				    Sarlavha = Table.PromoteHeaders ( Varaq, [PromoteAllScalars = true] ),
+				    Turlar = Table.TransformColumnTypes ( Sarlavha, {{"MahsulotID", Int64.Type}, {"MahsulotNomi", type text}, {"Kategoriya", type text}, {"Brend", type text}, {"Birlik", type text}, {"Narx", Int64.Type}, {"Tannarx", Int64.Type}} )
+				in
+				    Turlar
+
+	annotation PBI_ResultType = Table
+

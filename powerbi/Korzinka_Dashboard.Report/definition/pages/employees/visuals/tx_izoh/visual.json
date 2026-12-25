@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "tx_izoh",
+  "position": {
+    "x": 1296,
+    "y": 92,
+    "z": 1200,
+    "width": 600,
+    "height": 96,
+    "tabOrder": 1200
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Izoh: staj 2025-12-31 (data oxiri) holatiga hisoblangan. \"Xizmat ko'rsatilgan cheklar\" xodim ishga kirgan sanadan keyingi sotuvlar bo'yicha (datadagi ~20% qator ishga kirishdan oldingi sanaga yozilgan).",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "fontSize": "10pt",
+                      "color": "#4B5563"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

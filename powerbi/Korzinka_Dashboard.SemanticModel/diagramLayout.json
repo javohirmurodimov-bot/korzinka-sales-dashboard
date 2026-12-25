@@ -1,0 +1,152 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 875.54935423837583,
+            "y": 325.593287719497
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "bb9d428e-d691-41e3-9c5a-4cb0f6933389",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 641.54935423837583,
+            "y": 153.58811529470722
+          },
+          "nodeIndex": "DimDoken",
+          "nodeLineageTag": "b69f3dbb-e5b7-4786-8a30-5997c29909ba",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 310.57767966368635,
+            "y": -50
+          },
+          "nodeIndex": "DimMahsulot",
+          "nodeLineageTag": "0ab44270-46a8-4be7-877a-c86666388619",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 400.21273691687168
+          },
+          "nodeIndex": "DimMijoz",
+          "nodeLineageTag": "06487026-11c6-4f75-bc26-e90b8e8b588a",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 236.98504993631514,
+            "y": 605.186575438994
+          },
+          "nodeIndex": "DimSana",
+          "nodeLineageTag": "07935269-b59a-4b68-9f83-793757db97b5",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 641.46747570324851,
+            "y": 496.1677416507232
+          },
+          "nodeIndex": "DimXodim",
+          "nodeLineageTag": "86d6901f-594a-4e33-859b-356b111873c9",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 355.14805581915039,
+            "y": 251.4886620172872
+          },
+          "nodeIndex": "FactSotuv",
+          "nodeLineageTag": "dd4ef0ff-54bf-4365-be0b-49b842b7e6db",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1159.5493542383758,
+            "y": 363.593287719497
+          },
+          "nodeIndex": "Narx O'sishi",
+          "nodeLineageTag": "72e00ba8-e2c9-43d9-8ad4-5c05994d71c5",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1443.5493542383758,
+            "y": 399.593287719497
+          },
+          "nodeIndex": "O'lchov Selektori",
+          "nodeLineageTag": "c7ad194d-0725-4c63-909a-4e496fc8083d",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1677.5493542383758,
+            "y": 411.593287719497
+          },
+          "nodeIndex": "Ko'prik Bosqich",
+          "nodeLineageTag": "415064ba-bde7-4133-97a6-d3a6880f1597",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

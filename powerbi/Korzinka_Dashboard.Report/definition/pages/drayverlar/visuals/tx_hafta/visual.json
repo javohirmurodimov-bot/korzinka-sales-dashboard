@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "tx_hafta",
+  "position": {
+    "x": 24,
+    "y": 970,
+    "z": 1100,
+    "width": 900,
+    "height": 86,
+    "tabOrder": 1100
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Xulosa: ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "11pt",
+                      "color": "#1F2A37"
+                    }
+                  },
+                  {
+                    "value": "Shanba–yakshanba kuniga o'rtacha 47 chek, ish kunlari 37 (+26%). O'rtacha chek bir xil: dam olish kunlari ko'proq mijoz keladi, ko'proq xarid qilmaydi. Shanba–yakshanba kassir smenasini kuchaytirish, zaxirani juma kuni to'ldirish.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1F2A37"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EAF2FB'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

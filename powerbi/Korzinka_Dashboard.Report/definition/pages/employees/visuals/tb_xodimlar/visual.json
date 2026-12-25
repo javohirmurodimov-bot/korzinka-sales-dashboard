@@ -1,0 +1,236 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "tb_xodimlar",
+  "position": {
+    "x": 24,
+    "y": 206,
+    "z": 1300,
+    "width": 1872,
+    "height": 380,
+    "tabOrder": 1300
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimXodim"
+                    }
+                  },
+                  "Property": "IsmFamiliya"
+                }
+              },
+              "queryRef": "DimXodim.IsmFamiliya",
+              "nativeQueryRef": "IsmFamiliya",
+              "displayName": "F.I.Sh"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimXodim"
+                    }
+                  },
+                  "Property": "Do'kon"
+                }
+              },
+              "queryRef": "DimXodim.Do'kon",
+              "nativeQueryRef": "Do'kon",
+              "displayName": "Do'kon"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimXodim"
+                    }
+                  },
+                  "Property": "Lavozim"
+                }
+              },
+              "queryRef": "DimXodim.Lavozim",
+              "nativeQueryRef": "Lavozim",
+              "displayName": "Lavozim"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimXodim"
+                    }
+                  },
+                  "Property": "IshgaKirganSana"
+                }
+              },
+              "queryRef": "DimXodim.IshgaKirganSana",
+              "nativeQueryRef": "IshgaKirganSana",
+              "displayName": "Ishga kirgan sana"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimXodim"
+                    }
+                  },
+                  "Property": "Staj (Yil)"
+                }
+              },
+              "queryRef": "DimXodim.Staj (Yil)",
+              "nativeQueryRef": "Staj (Yil)",
+              "displayName": "Staj (yil)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "O'rtacha Birinchi Oylik"
+                }
+              },
+              "queryRef": "_Measures.O'rtacha Birinchi Oylik",
+              "nativeQueryRef": "O'rtacha Birinchi Oylik",
+              "displayName": "Birinchi oylik"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "O'rtacha Joriy Oylik"
+                }
+              },
+              "queryRef": "_Measures.O'rtacha Joriy Oylik",
+              "nativeQueryRef": "O'rtacha Joriy Oylik",
+              "displayName": "Joriy oylik"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Oylik O'sishi %"
+                }
+              },
+              "queryRef": "_Measures.Oylik O'sishi %",
+              "nativeQueryRef": "Oylik O'sishi %",
+              "displayName": "O'sish %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Xizmat Ko'rsatilgan Cheklar"
+                }
+              },
+              "queryRef": "_Measures.Xizmat Ko'rsatilgan Cheklar",
+              "nativeQueryRef": "Xizmat Ko'rsatilgan Cheklar",
+              "displayName": "Xizmat ko'rsatgan cheklar"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DimXodim"
+                  }
+                },
+                "Property": "Staj (Yil)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Xodimlar jadvali'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1F2A37'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

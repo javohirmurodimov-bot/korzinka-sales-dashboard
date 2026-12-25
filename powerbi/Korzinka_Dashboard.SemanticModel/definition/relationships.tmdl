@@ -1,0 +1,25 @@
+relationship 89a02c41-1928-4e59-9e3d-6d044357af5a
+	fromColumn: FactSotuv.Sana
+	toColumn: DimSana.Sana
+
+relationship b9c3e1c0-fb60-4298-87db-d151f5a479ce
+	fromColumn: FactSotuv.DokenID
+	toColumn: DimDoken.DokenID
+
+relationship 3ba10238-143e-4975-adcd-7f3fcbb4f523
+	fromColumn: FactSotuv.MahsulotID
+	toColumn: DimMahsulot.MahsulotID
+
+relationship 350ac950-f0f5-4c99-8195-2a390d193dea
+	fromColumn: FactSotuv.XodimID
+	toColumn: DimXodim.XodimID
+
+relationship ee3ed9f8-833b-4200-84ec-beeed402a450
+	fromColumn: FactSotuv.MijozID
+	toColumn: DimMijoz.MijozID
+
+relationship c41c2678-d468-42e6-b4b0-6d83cbc1fd2f
+	isActive: false
+	fromColumn: DimXodim.DokenID
+	toColumn: DimDoken.DokenID
+

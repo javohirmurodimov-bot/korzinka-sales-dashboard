@@ -1,0 +1,28 @@
+table 'Narx O''sishi'
+	lineageTag: 105abd40-8b94-450e-8c88-3cec092011c6
+
+	/// Narx o'sishi foizi (0% - 20%)
+	measure 'Narx O''sishi Qiymati' = SELECTEDVALUE ( 'Narx O''sishi'[Narx O'sishi], 0 )
+		formatString: 0%
+		displayFolder: 5. What-if
+		lineageTag: bf864c00-a505-4f8f-a7eb-a6ee5409013f
+
+	column 'Narx O''sishi'
+		formatString: 0%
+		lineageTag: 5e73a658-af14-4dbd-8053-1e25eead113e
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Narx O''sishi' = calculated
+		mode: import
+		source = GENERATESERIES ( 0, 0.2, 0.05 )
+
+	annotation PBI_Id = 8efda38b0f7541558d9d0e9159bd45e6
+

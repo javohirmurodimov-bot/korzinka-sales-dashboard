@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "tx_chegirma",
+  "position": {
+    "x": 1558,
+    "y": 788,
+    "z": 1500,
+    "width": 338,
+    "height": 268,
+    "tabOrder": 1500
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Xulosa: ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "11pt",
+                      "color": "#1F2A37"
+                    }
+                  },
+                  {
+                    "value": "Chegirma 5% dan 20% gacha oshganda qatordagi miqdor o'zgarmaydi (1,66–1,67), marja esa 24,7% dan 6,0% gacha tushadi. 164 mln so'm chegirma sotuvni oshirmagan. Umumiy chegirmani to'xtatib, faqat sekin sotiladigan va muddati yaqin tovarlarga maqsadli chegirma berish.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1F2A37"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EAF2FB'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

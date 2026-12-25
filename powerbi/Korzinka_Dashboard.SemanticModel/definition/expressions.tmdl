@@ -1,0 +1,5 @@
+expression FaylYoli = "C:\Users\Asus\Documents\Korzinka_PowerBI\data\KORZINKA_Data1.xlsx" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 0f3360b3-9186-4a72-9015-9dd82978d557
+
+	annotation PBI_ResultType = Text
+

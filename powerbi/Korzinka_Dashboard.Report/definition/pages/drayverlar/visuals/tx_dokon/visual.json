@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "tx_dokon",
+  "position": {
+    "x": 944,
+    "y": 820,
+    "z": 1700,
+    "width": 952,
+    "height": 236,
+    "tabOrder": 1700
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Xulosa: ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "12pt",
+                      "color": "#1F2A37"
+                    }
+                  },
+                  {
+                    "value": "Mirobod (minimarket) formatidan +8,9 p. oldinda: cheklar +15,1%. Andijon (−10,9 p.): cheklar atigi +1,8%, savat joyida — mijozlar oqimi to'xtagan; yechim — mijoz jalb qilish (reklama, joylashuv, raqobatchilar tahlili). Beruniy (−10,5 p., tushum −3,8%): cheklar +1,4%, o'rtacha chek −5,1%; lekin 2024 da chek g'ayrioddiy baland edi (338 ming, tarmoqda eng yuqori), 2025 da me'yorga (321 ming) qaytdi — asosiy muammo bu yerda ham yangi mijoz kelmasligi. Barcha do'konlarda yalpi marja 23,8–24,0%: o'sish chegirma hisobiga emas.",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#1F2A37"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EAF2FB'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

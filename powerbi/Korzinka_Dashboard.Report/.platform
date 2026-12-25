@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Korzinka_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7d2f0e48-05cd-49ff-b0de-ad869a4cfad6"
+  }
+}

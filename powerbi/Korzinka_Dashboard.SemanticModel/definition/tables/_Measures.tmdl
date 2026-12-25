@@ -1,0 +1,650 @@
+table _Measures
+	lineageTag: f6ba98f5-345a-4be4-bea1-7695fea06e1b
+
+	/// Jami tushum (so'm), chegirmadan keyin
+	measure 'Umumiy Savdo' = SUM ( FactSotuv[JamiSumma] )
+		formatString: #,0
+		displayFolder: 1. Asosiy KPI
+		lineageTag: 3b4f5c8d-54bc-49cd-9ac9-389ac2eb27e0
+
+	/// Noyob cheklar soni
+	measure 'Cheklar Soni' = DISTINCTCOUNT ( FactSotuv[ChekID] )
+		formatString: #,0
+		displayFolder: 1. Asosiy KPI
+		lineageTag: ad375e5d-b12d-4a55-9627-5671fdcc18f8
+
+	/// Bitta chekdagi o'rtacha summa
+	measure 'O''rtacha Chek' = DIVIDE ( [Umumiy Savdo], [Cheklar Soni] )
+		formatString: #,0 \s\o\‘\m
+		displayFolder: 1. Asosiy KPI
+		lineageTag: e635a095-d8a8-4c12-898c-5fc278c97639
+
+	/// Bitta chekdagi o'rtacha tovar (qator) soni
+	measure 'Chekdagi Tovar Soni' = DIVIDE ( COUNTROWS ( FactSotuv ), [Cheklar Soni] )
+		formatString: 0.00
+		displayFolder: 1. Asosiy KPI
+		lineageTag: ce9b071f-77c1-4e05-8de4-637c781e33aa
+
+	/// Sotilgan tovar (dona)
+	measure 'Sotilgan Miqdor' = SUM ( FactSotuv[Miqdor] )
+		formatString: #,0
+		displayFolder: 1. Asosiy KPI
+		lineageTag: 4560fc3e-0b2d-4bbc-8f99-d6d24323d50a
+
+	/// Sotilgan tovarlar tannarxi
+	measure 'Tannarx Summasi' = SUMX ( FactSotuv, FactSotuv[Miqdor] * RELATED ( DimMahsulot[Tannarx] ) )
+		formatString: #,0
+		displayFolder: 1. Asosiy KPI
+		lineageTag: ea70eed0-dd5c-4b00-b138-52b7ef2e474f
+
+	/// Tushum - tannarx
+	measure 'Yalpi Foyda' = [Umumiy Savdo] - [Tannarx Summasi]
+		formatString: #,0
+		displayFolder: 1. Asosiy KPI
+		lineageTag: ee3a89bd-98dc-4df2-be68-27ec2c1911d0
+
+	/// Yalpi foyda / tushum
+	measure 'Foyda Marjasi %' = DIVIDE ( [Yalpi Foyda], [Umumiy Savdo] )
+		formatString: 0.0%
+		displayFolder: 1. Asosiy KPI
+		lineageTag: 1675e69e-e5fc-4f85-b3f3-ac4f339e3607
+
+	/// Klubkart/Premium mijozlar tushumi ulushi
+	measure 'Loyalty Ulushi %' =
+			DIVIDE (
+			    CALCULATE ( [Umumiy Savdo], KEEPFILTERS ( DimMijoz[MijozTuri] IN { "Klubkart", "Premium" } ) ),
+			    [Umumiy Savdo]
+			)
+		formatString: 0.0%
+		displayFolder: 1. Asosiy KPI
+		lineageTag: 8aea396d-efa8-4f7f-bb6a-0ec29fac8562
+
+	/// Tanlangan davrning oxirgi yili, o'tgan yilning shu davriga nisbatan
+	measure 'Umumiy Savdo YoY %' =
+			VAR _yil = MAX ( DimSana[Yil] )
+			VAR _joriy = CALCULATE ( [Umumiy Savdo], DimSana[Yil] = _yil )
+			VAR _otgan = CALCULATE ( [Umumiy Savdo], DimSana[Yil] = _yil - 1 )
+			RETURN
+			    IF ( NOT ISBLANK ( _joriy ) && NOT ISBLANK ( _otgan ), DIVIDE ( _joriy - _otgan, _otgan ) )
+		formatString: 0.0%
+		displayFolder: 2. YoY
+		lineageTag: 6ea99b89-2ba6-49b8-82b4-f62adea1c42b
+
+	/// Karta uchun YoY strelka va matn
+	measure 'Umumiy Savdo YoY Matn' =
+			VAR _p = [Umumiy Savdo YoY %]
+			VAR _yil = MAX ( DimSana[Yil] )
+			RETURN
+			    IF (
+			        ISBLANK ( _p ),
+			        "YoY: taqqoslash uchun o'tgan yil yo'q",
+			        IF ( _p >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( _p ), "0.0%" )
+			            & "  YoY (" & _yil & " vs " & ( _yil - 1 ) & ")"
+			    )
+		displayFolder: 2. YoY
+		lineageTag: 608a0bf5-0a17-45d4-a6b4-17392b4a3644
+
+	/// YoY matni rangi
+	measure 'Umumiy Savdo YoY Rang' =
+			VAR _p = [Umumiy Savdo YoY %]
+			RETURN IF ( ISBLANK ( _p ), "#8A8A8A", IF ( _p >= 0, "#1E8E3E", "#D93025" ) )
+		displayFolder: 2. YoY
+		lineageTag: d7b2904b-a00c-412e-88dc-62ec28b8b09a
+
+	/// Tanlangan davrning oxirgi yili, o'tgan yilning shu davriga nisbatan
+	measure 'Cheklar Soni YoY %' =
+			VAR _yil = MAX ( DimSana[Yil] )
+			VAR _joriy = CALCULATE ( [Cheklar Soni], DimSana[Yil] = _yil )
+			VAR _otgan = CALCULATE ( [Cheklar Soni], DimSana[Yil] = _yil - 1 )
+			RETURN
+			    IF ( NOT ISBLANK ( _joriy ) && NOT ISBLANK ( _otgan ), DIVIDE ( _joriy - _otgan, _otgan ) )
+		formatString: 0.0%
+		displayFolder: 2. YoY
+		lineageTag: 5f34f025-ac76-4908-99b8-cd6f30f3cdd9
+
+	/// Karta uchun YoY strelka va matn
+	measure 'Cheklar Soni YoY Matn' =
+			VAR _p = [Cheklar Soni YoY %]
+			VAR _yil = MAX ( DimSana[Yil] )
+			RETURN
+			    IF (
+			        ISBLANK ( _p ),
+			        "YoY: taqqoslash uchun o'tgan yil yo'q",
+			        IF ( _p >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( _p ), "0.0%" )
+			            & "  YoY (" & _yil & " vs " & ( _yil - 1 ) & ")"
+			    )
+		displayFolder: 2. YoY
+		lineageTag: 7d871439-c0ff-44ff-a481-d0e1adcfb70b
+
+	/// YoY matni rangi
+	measure 'Cheklar Soni YoY Rang' =
+			VAR _p = [Cheklar Soni YoY %]
+			RETURN IF ( ISBLANK ( _p ), "#8A8A8A", IF ( _p >= 0, "#1E8E3E", "#D93025" ) )
+		displayFolder: 2. YoY
+		lineageTag: 701ba152-083e-4825-9266-fcc6da546579
+
+	/// Tanlangan davrning oxirgi yili, o'tgan yilning shu davriga nisbatan
+	measure 'O''rtacha Chek YoY %' =
+			VAR _yil = MAX ( DimSana[Yil] )
+			VAR _joriy = CALCULATE ( [O'rtacha Chek], DimSana[Yil] = _yil )
+			VAR _otgan = CALCULATE ( [O'rtacha Chek], DimSana[Yil] = _yil - 1 )
+			RETURN
+			    IF ( NOT ISBLANK ( _joriy ) && NOT ISBLANK ( _otgan ), DIVIDE ( _joriy - _otgan, _otgan ) )
+		formatString: 0.0%
+		displayFolder: 2. YoY
+		lineageTag: 1df49ac1-7dc8-4ded-851e-85b66b8ca155
+
+	/// Karta uchun YoY strelka va matn
+	measure 'O''rtacha Chek YoY Matn' =
+			VAR _p = [O'rtacha Chek YoY %]
+			VAR _yil = MAX ( DimSana[Yil] )
+			RETURN
+			    IF (
+			        ISBLANK ( _p ),
+			        "YoY: taqqoslash uchun o'tgan yil yo'q",
+			        IF ( _p >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( _p ), "0.0%" )
+			            & "  YoY (" & _yil & " vs " & ( _yil - 1 ) & ")"
+			    )
+		displayFolder: 2. YoY
+		lineageTag: 988a5204-a465-4119-a493-45587d15b153
+
+	/// YoY matni rangi
+	measure 'O''rtacha Chek YoY Rang' =
+			VAR _p = [O'rtacha Chek YoY %]
+			RETURN IF ( ISBLANK ( _p ), "#8A8A8A", IF ( _p >= 0, "#1E8E3E", "#D93025" ) )
+		displayFolder: 2. YoY
+		lineageTag: 99a29338-d025-4a9e-91dc-03305d3573f9
+
+	/// Tanlangan davrning oxirgi yili, o'tgan yilning shu davriga nisbatan
+	measure 'Chekdagi Tovar Soni YoY %' =
+			VAR _yil = MAX ( DimSana[Yil] )
+			VAR _joriy = CALCULATE ( [Chekdagi Tovar Soni], DimSana[Yil] = _yil )
+			VAR _otgan = CALCULATE ( [Chekdagi Tovar Soni], DimSana[Yil] = _yil - 1 )
+			RETURN
+			    IF ( NOT ISBLANK ( _joriy ) && NOT ISBLANK ( _otgan ), DIVIDE ( _joriy - _otgan, _otgan ) )
+		formatString: 0.0%
+		displayFolder: 2. YoY
+		lineageTag: 42cde1f2-810d-4693-93ca-8d9e3d4d8843
+
+	/// Karta uchun YoY strelka va matn
+	measure 'Chekdagi Tovar Soni YoY Matn' =
+			VAR _p = [Chekdagi Tovar Soni YoY %]
+			VAR _yil = MAX ( DimSana[Yil] )
+			RETURN
+			    IF (
+			        ISBLANK ( _p ),
+			        "YoY: taqqoslash uchun o'tgan yil yo'q",
+			        IF ( _p >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( _p ), "0.0%" )
+			            & "  YoY (" & _yil & " vs " & ( _yil - 1 ) & ")"
+			    )
+		displayFolder: 2. YoY
+		lineageTag: 3e6017a6-9a12-4a4c-9ad5-27fda1235214
+
+	/// YoY matni rangi
+	measure 'Chekdagi Tovar Soni YoY Rang' =
+			VAR _p = [Chekdagi Tovar Soni YoY %]
+			RETURN IF ( ISBLANK ( _p ), "#8A8A8A", IF ( _p >= 0, "#1E8E3E", "#D93025" ) )
+		displayFolder: 2. YoY
+		lineageTag: a083cd44-dc7d-4fb9-a60a-4add4458d7fd
+
+	/// Tanlangan davrning oxirgi yili, o'tgan yilning shu davriga nisbatan
+	measure 'Foyda Marjasi % YoY %' =
+			VAR _yil = MAX ( DimSana[Yil] )
+			VAR _joriy = CALCULATE ( [Foyda Marjasi %], DimSana[Yil] = _yil )
+			VAR _otgan = CALCULATE ( [Foyda Marjasi %], DimSana[Yil] = _yil - 1 )
+			RETURN
+			    IF ( NOT ISBLANK ( _joriy ) && NOT ISBLANK ( _otgan ), DIVIDE ( _joriy - _otgan, _otgan ) )
+		formatString: 0.0%
+		displayFolder: 2. YoY
+		lineageTag: e3a12d9e-7d7c-410d-8fc3-03d959bd623f
+
+	/// Karta uchun YoY strelka va matn
+	measure 'Foyda Marjasi % YoY Matn' =
+			VAR _p = [Foyda Marjasi % YoY %]
+			VAR _yil = MAX ( DimSana[Yil] )
+			RETURN
+			    IF (
+			        ISBLANK ( _p ),
+			        "YoY: taqqoslash uchun o'tgan yil yo'q",
+			        IF ( _p >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( _p ), "0.0%" )
+			            & "  YoY (" & _yil & " vs " & ( _yil - 1 ) & ")"
+			    )
+		displayFolder: 2. YoY
+		lineageTag: 442f844a-3aec-403c-b398-100fa33bdfb8
+
+	/// YoY matni rangi
+	measure 'Foyda Marjasi % YoY Rang' =
+			VAR _p = [Foyda Marjasi % YoY %]
+			RETURN IF ( ISBLANK ( _p ), "#8A8A8A", IF ( _p >= 0, "#1E8E3E", "#D93025" ) )
+		displayFolder: 2. YoY
+		lineageTag: 0bc1c062-083c-4966-bfce-98440106ad16
+
+	/// O'tgan yilning shu davri (SAMEPERIODLASTYEAR)
+	measure 'Umumiy Savdo LY' = CALCULATE ( [Umumiy Savdo], SAMEPERIODLASTYEAR ( DimSana[Sana] ) )
+		formatString: #,0
+		displayFolder: 2. YoY
+		lineageTag: 02d49838-cea6-488b-b19f-7b174df2d6e2
+
+	/// O'tgan yilning shu davri (SAMEPERIODLASTYEAR)
+	measure 'Sotilgan Miqdor LY' = CALCULATE ( [Sotilgan Miqdor], SAMEPERIODLASTYEAR ( DimSana[Sana] ) )
+		formatString: #,0
+		displayFolder: 2. YoY
+		lineageTag: 2b669047-71c4-4519-af5e-653ba7974232
+
+	/// O'tgan yilning shu davri (SAMEPERIODLASTYEAR)
+	measure 'Cheklar Soni LY' = CALCULATE ( [Cheklar Soni], SAMEPERIODLASTYEAR ( DimSana[Sana] ) )
+		formatString: #,0
+		displayFolder: 2. YoY
+		lineageTag: 8fe0fa81-a29a-4cb5-add9-563687a8dcba
+
+	/// O'tgan yilning shu davri (SAMEPERIODLASTYEAR)
+	measure 'Yalpi Foyda LY' = CALCULATE ( [Yalpi Foyda], SAMEPERIODLASTYEAR ( DimSana[Sana] ) )
+		formatString: #,0
+		displayFolder: 2. YoY
+		lineageTag: 5fdf3eb0-6f31-4903-a93c-a79e621fc420
+
+	/// Xodimlar soni
+	measure 'Jami Xodimlar' = COUNTROWS ( DimXodim )
+		formatString: #,0
+		displayFolder: 3. Xodimlar
+		lineageTag: d72dcfdc-4fd7-423c-9537-3a6eb8ff51e0
+
+	/// O'rtacha staj, yil (2025-12-31 holatiga)
+	measure 'O''rtacha Staj' = AVERAGE ( DimXodim[Staj (Yil)] )
+		formatString: 0.0 \y\i\l
+		displayFolder: 3. Xodimlar
+		lineageTag: efb7df40-9e8c-4cab-a38a-e46ec709512e
+
+	/// Birinchi oylikdan joriy oylikkacha o'sish (o'rtacha)
+	measure 'Oylik O''sishi %' =
+			AVERAGEX (
+			    DimXodim,
+			    DIVIDE ( DimXodim[JoriyOylik] - DimXodim[BirinchiOylik], DimXodim[BirinchiOylik] )
+			)
+		formatString: 0.0%
+		displayFolder: 3. Xodimlar
+		lineageTag: e7fd9090-ea77-465c-9b48-308a3a58976f
+
+	measure 'O''rtacha Birinchi Oylik' = AVERAGE ( DimXodim[BirinchiOylik] )
+		formatString: #,0 \s\o\‘\m
+		displayFolder: 3. Xodimlar
+		lineageTag: 0406bc3d-bc11-40bb-960d-36d510100a46
+
+	measure 'O''rtacha Joriy Oylik' = AVERAGE ( DimXodim[JoriyOylik] )
+		formatString: #,0 \s\o\‘\m
+		displayFolder: 3. Xodimlar
+		lineageTag: dabe21d9-89db-41c3-b3bd-a708edb23978
+
+	/// Xodim ishga kirgandan keyin xizmat ko'rsatgan cheklar
+	measure 'Xizmat Ko''rsatilgan Cheklar' =
+			-- Xodim ishga kirgunicha yozilgan sotuvlar hisobga olinmaydi (kelishilgan 1-yo'l)
+			CALCULATE ( DISTINCTCOUNT ( FactSotuv[ChekID] ), FactSotuv[Xodim Ishda] = 1 )
+		formatString: #,0
+		displayFolder: 3. Xodimlar
+		lineageTag: 394d6bd1-05b1-406f-81be-c140728c835f
+
+	/// O'lchov selektorida tanlangan ko'rsatkich (Top-N saralash uchun)
+	measure 'Tanlangan O''lchov' =
+			SWITCH (
+			    SELECTEDVALUE ( 'O''lchov Selektori'[O'lchov Selektori Tartib], 0 ),
+			    0, [Umumiy Savdo],
+			    1, [Sotilgan Miqdor],
+			    2, [Cheklar Soni],
+			    3, [Yalpi Foyda]
+			)
+		displayFolder: 4. Parametr
+		lineageTag: 74418711-223c-4dac-8fb3-f6e655182dbf
+
+		formatStringDefinition = SWITCH ( SELECTEDVALUE ( 'O''lchov Selektori'[O'lchov Selektori Tartib], 0 ), 0, "#,0", 3, "#,0", "#,0" )
+
+	/// Tanlangan ko'rsatkichning o'tgan yildagi qiymati (SAMEPERIODLASTYEAR)
+	measure 'Tanlangan O''lchov LY' =
+			SWITCH (
+			    SELECTEDVALUE ( 'O''lchov Selektori'[O'lchov Selektori Tartib], 0 ),
+			    0, [Umumiy Savdo LY],
+			    1, [Sotilgan Miqdor LY],
+			    2, [Cheklar Soni LY],
+			    3, [Yalpi Foyda LY]
+			)
+		displayFolder: 4. Parametr
+		lineageTag: afc47036-c1ba-4420-af10-73fdd769d68a
+
+		formatStringDefinition = SWITCH ( SELECTEDVALUE ( 'O''lchov Selektori'[O'lchov Selektori Tartib], 0 ), 0, "#,0", 3, "#,0", "#,0" )
+
+	/// Narx X% oshsa (miqdor o'zgarmaydi deb) yalpi foyda
+	measure 'Simulyatsiya: Yalpi Foyda' = [Yalpi Foyda] + [Umumiy Savdo] * [Narx O'sishi Qiymati]
+		formatString: #,0
+		displayFolder: 5. What-if
+		lineageTag: 92c8f293-865d-40cb-9a77-c30ed9686bc8
+
+	/// Narx X% oshsa foyda marjasi
+	measure 'Simulyatsiya: Foyda Marjasi %' = DIVIDE ( [Simulyatsiya: Yalpi Foyda], [Umumiy Savdo] * ( 1 + [Narx O'sishi Qiymati] ) )
+		formatString: 0.0%
+		displayFolder: 5. What-if
+		lineageTag: 2c118ae4-e9e6-4bf8-990d-39a181b7aac1
+
+	/// Tushum, mln so'm (Do'kon x Kategoriya matritsasi uchun)
+	measure 'Umumiy Savdo (mln)' = DIVIDE ( [Umumiy Savdo], 1000000 )
+		formatString: #,0.0
+		displayFolder: 1. Asosiy KPI
+		lineageTag: f6b13be4-0d68-4015-a7ce-881b9a681ea8
+
+	/// Karta uchun: tushum mlrd so'mda
+	measure 'Umumiy Savdo (mlrd)' = DIVIDE ( [Umumiy Savdo], 1000000000 )
+		formatString: #,0.00 \m\l\r\d \s\o\‘\m
+		displayFolder: 1. Asosiy KPI
+		lineageTag: 40a875ad-bfd0-45fa-b7ba-ba213d420038
+
+	/// Karta uchun: yalpi foyda mlrd so'mda
+	measure 'Yalpi Foyda (mlrd)' = DIVIDE ( [Yalpi Foyda], 1000000000 )
+		formatString: #,0.00 \m\l\r\d \s\o\‘\m
+		displayFolder: 1. Asosiy KPI
+		lineageTag: 782ba3b1-8532-4099-a573-521c385903d4
+
+	/// Selektor kartasi uchun: pul ko'rsatkichlari mlrd so'mda
+	measure 'Tanlangan O''lchov (karta)' =
+			SWITCH (
+			    SELECTEDVALUE ( 'O''lchov Selektori'[O'lchov Selektori Tartib], 0 ),
+			    0, DIVIDE ( [Umumiy Savdo], 1000000000 ),
+			    1, [Sotilgan Miqdor],
+			    2, [Cheklar Soni],
+			    3, DIVIDE ( [Yalpi Foyda], 1000000000 )
+			)
+		displayFolder: 4. Parametr
+		lineageTag: 57dd88b9-13c6-47cf-9a7f-04ea2684ee87
+
+		formatStringDefinition = SWITCH ( SELECTEDVALUE ( 'O''lchov Selektori'[O'lchov Selektori Tartib], 0 ), 0, "#,0.00 \m\l\r\d \s\o\‘\m", 3, "#,0.00 \m\l\r\d \s\o\‘\m", "#,0" )
+
+	/// Karta uchun: simulyatsiya foydasi mlrd so'mda
+	measure 'Simulyatsiya: Yalpi Foyda (mlrd)' = DIVIDE ( [Simulyatsiya: Yalpi Foyda], 1000000000 )
+		formatString: #,0.00 \m\l\r\d \s\o\‘\m
+		displayFolder: 5. What-if
+		lineageTag: c65b53cf-e303-4b53-a0d9-548db6f71cee
+
+	/// Tushum ko'prigi, mln so'm: tushum = cheklar soni x o'rtacha chek
+	measure 'Ko''prik Qiymati (mln)' =
+			-- O'tgan yil tushumi -> cheklar soni effekti -> o'rtacha chek effekti; jami = joriy yil tushumi
+			VAR _y = MAX ( DimSana[Yil] )
+			VAR _s1 = CALCULATE ( [Umumiy Savdo], DimSana[Yil] = _y - 1 )
+			VAR _c1 = CALCULATE ( [Cheklar Soni], DimSana[Yil] = _y - 1 )
+			VAR _s2 = CALCULATE ( [Umumiy Savdo], DimSana[Yil] = _y )
+			VAR _c2 = CALCULATE ( [Cheklar Soni], DimSana[Yil] = _y )
+			VAR _a1 = DIVIDE ( _s1, _c1 )
+			VAR _a2 = DIVIDE ( _s2, _c2 )
+			VAR _v =
+			    SWITCH (
+			        SELECTEDVALUE ( 'Ko''prik Bosqich'[Tartib] ),
+			        1, _s1,
+			        2, ( _c2 - _c1 ) * _a1,
+			        3, ( _a2 - _a1 ) * _c2,
+			        _s2
+			    )
+			RETURN DIVIDE ( _v, 1000000 )
+		formatString: #,0
+		displayFolder: 6. Chuqur tahlil
+		lineageTag: cf40dbf4-f749-4355-8538-70f2adad4fef
+
+	/// Do'kon formatining YoY o'sishi (mo'ljal)
+	measure 'Format O''sishi %' =
+			-- Do'kon formatining (Giper/Super/Mini) umumiy tushum o'sishi
+			VAR _f = SELECTEDVALUE ( DimDoken[Format] )
+			RETURN CALCULATE ( [Umumiy Savdo YoY %], REMOVEFILTERS ( DimDoken ), DimDoken[Format] = _f )
+		formatString: 0.0%
+		displayFolder: 6. Chuqur tahlil
+		lineageTag: df5ea450-f7cd-4744-b3ab-78f86f3f83a6
+
+	/// Do'kon o'sishining o'z formati o'sishidan farqi, punkt
+	measure 'Formatga Nisbatan (p.)' =
+			-- punkt = do'kon o'sishi % - formatining o'sishi %
+			IF (
+			    HASONEVALUE ( DimDoken[DokenID] ),
+			    ( [Umumiy Savdo YoY %] - [Format O'sishi %] ) * 100
+			)
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 6. Chuqur tahlil
+		lineageTag: 4195035d-3a64-43e5-b142-3a30eb804f1f
+
+	/// Ajratib ko'rsatish chegarasi, punkt (1 sigma)
+	measure 'Chegara (p.)' =
+			-- +-1 standart og'ish: do'konlar farqlarining tarqoqligi
+			STDEVX.P ( ALL ( DimDoken ), [Formatga Nisbatan (p.)] )
+		formatString: 0.0
+		displayFolder: 6. Chuqur tahlil
+		lineageTag: 2810d46f-c039-4d47-b7ea-9f1eb177066b
+
+	/// Do'kon holati: +-chegara bo'yicha
+	measure Holat =
+			VAR _d = [Formatga Nisbatan (p.)]
+			VAR _c = [Chegara (p.)]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _d ), BLANK (),
+			        _d > _c, "Formatidan oldinda",
+			        _d < -_c, "Formatidan orqada",
+			        "Formatiga teng"
+			    )
+		displayFolder: 6. Chuqur tahlil
+		lineageTag: af1ecd28-749b-4100-b511-23b244377c7d
+
+	/// Holat rangi
+	measure 'Holat Rangi' =
+			VAR _d = [Formatga Nisbatan (p.)]
+			VAR _c = [Chegara (p.)]
+			RETURN SWITCH ( TRUE (), _d > _c, "#1F6FB2", _d < -_c, "#D9480F", "#4B5563" )
+		displayFolder: 6. Chuqur tahlil
+		lineageTag: 687283b0-6ca9-46df-ab37-270794b2c767
+
+	/// Formatidan chegaradan ko'p oldindagi do'konlar
+	measure 'Do''konlar: Oldinda' = COUNTROWS ( FILTER ( ALL ( DimDoken ), [Holat] = "Formatidan oldinda" ) )
+		formatString: #,0
+		displayFolder: 6. Chuqur tahlil
+		lineageTag: adcdae9b-1e88-4657-b5a8-3d20af0bcfcf
+
+	measure 'Do''konlar: Teng' = COUNTROWS ( FILTER ( ALL ( DimDoken ), [Holat] = "Formatiga teng" ) )
+		formatString: #,0
+		displayFolder: 6. Chuqur tahlil
+		lineageTag: 31bffb2f-39ee-4266-98e6-2bdae8ee5ef7
+
+	/// Formatidan chegaradan ko'p orqadagi do'konlar
+	measure 'Do''konlar: Orqada' = COUNTROWS ( FILTER ( ALL ( DimDoken ), [Holat] = "Formatidan orqada" ) )
+		formatString: #,0
+		displayFolder: 6. Chuqur tahlil
+		lineageTag: 9adc4501-17b8-4875-b208-6a8dd1b0774d
+
+	/// Dam olish kunlari ajratib ko'rsatiladi
+	measure 'Hafta Kuni Rangi' = IF ( SELECTEDVALUE ( DimSana[DamOlishKuni] ) = "Ha", "#C8102E", "#1F6FB2" )
+		displayFolder: 6. Chuqur tahlil
+		lineageTag: 912c5f22-1334-43c2-a3a2-d03a33313e2d
+
+	/// Bir kunga to'g'ri keladigan o'rtacha cheklar
+	measure 'Kunlik O''rtacha Cheklar' = DIVIDE ( [Cheklar Soni], COUNTROWS ( DimSana ) )
+		formatString: 0.0
+		displayFolder: 6. Chuqur tahlil
+		lineageTag: 540b384a-a718-49a4-b12a-3b5fdabc2941
+
+	/// Kvadrant chizig'i: kategoriyalar tushumining o'rtachasi
+	measure 'O''rtacha Kategoriya Tushumi (mln)' = AVERAGEX ( ALL ( DimMahsulot[Kategoriya] ), [Umumiy Savdo (mln)] )
+		formatString: #,0
+		displayFolder: 6. Chuqur tahlil
+		lineageTag: c4b3218a-f13b-4fa8-815a-0ebe0a7cd429
+
+	/// Kvadrant chizig'i: butun tarmoq marjasi
+	measure 'Tarmoq Marjasi %' = CALCULATE ( [Foyda Marjasi %], ALL ( DimMahsulot ) )
+		formatString: 0.0%
+		displayFolder: 6. Chuqur tahlil
+		lineageTag: 6f8bb756-4324-4d99-9873-1a30132049c2
+
+	/// Pareto: tovar va undan ko'p sotilganlarning jamg'arma ulushi
+	measure 'Jamg''arma Ulush %' =
+			VAR _s = [Umumiy Savdo]
+			VAR _jami = CALCULATE ( [Umumiy Savdo], ALL ( DimMahsulot ) )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _s ),
+			        DIVIDE (
+			            CALCULATE (
+			                SUMX ( FILTER ( ALL ( DimMahsulot[MahsulotNomi] ), [Umumiy Savdo] >= _s ), [Umumiy Savdo] ),
+			                REMOVEFILTERS ( DimMahsulot )
+			            ),
+			            _jami
+			        )
+			    )
+		formatString: 0.0%
+		displayFolder: 6. Chuqur tahlil
+		lineageTag: a254d0bf-a79e-41c5-b384-abe2a89e8543
+
+	/// Pareto ustunlari rangi
+	measure 'ABC Rang' = SWITCH ( SELECTEDVALUE ( DimMahsulot[ABC Sinf] ), "A", "#1F6FB2", "B", "#8DB6DD", "#C7CDD4" )
+		displayFolder: 6. Chuqur tahlil
+		lineageTag: c7d19696-77ae-4db1-9ebc-8d14b8a02e3b
+
+	/// Tovarlar soni
+	measure 'SKU Soni' = COUNTROWS ( DimMahsulot )
+		formatString: #,0
+		displayFolder: 6. Chuqur tahlil
+		lineageTag: f39f9ae2-0ba3-45fc-b61f-eed3da1fc7d3
+
+	/// Tushumdagi ulush
+	measure 'Tushum Ulushi %' = DIVIDE ( [Umumiy Savdo], CALCULATE ( [Umumiy Savdo], ALL ( DimMahsulot ) ) )
+		formatString: 0.0%
+		displayFolder: 6. Chuqur tahlil
+		lineageTag: 38875af0-8adb-4b4e-ae30-256f7f6d1c3c
+
+	/// Bitta chek qatoridagi o'rtacha miqdor
+	measure 'Qatordagi O''rtacha Miqdor' = AVERAGE ( FactSotuv[Miqdor] )
+		formatString: 0.00
+		displayFolder: 6. Chuqur tahlil
+		lineageTag: baafafec-e93f-4c06-9589-1c373ed3a825
+
+	/// Berilgan chegirmalar, mln so'm
+	measure 'Chegirma Summasi (mln)' = DIVIDE ( SUM ( FactSotuv[Chegirma] ), 1000000 )
+		formatString: #,0.0 \m\l\n \s\o\‘\m
+		displayFolder: 6. Chuqur tahlil
+		lineageTag: ce804b85-9e37-446e-a311-0def272fabdf
+
+	/// Bitta mijozga to'g'ri keladigan cheklar
+	measure 'Tashrif Chastotasi' = DIVIDE ( [Cheklar Soni], DISTINCTCOUNT ( FactSotuv[MijozID] ) )
+		formatString: 0.00
+		displayFolder: 6. Chuqur tahlil
+		lineageTag: 93d23523-17fe-4f21-9f5a-211c75533165
+
+	/// Davrda xarid qilgan kartali mijozlar
+	measure 'Faol Kartali Mijozlar' = CALCULATE ( DISTINCTCOUNT ( FactSotuv[MijozID] ), DimMijoz[MijozTuri] <> "Kartasiz" )
+		formatString: #,0
+		displayFolder: 6. Chuqur tahlil
+		lineageTag: cfb2a3bf-8681-4f14-8e82-650d4292bdbd
+
+	/// Birinchi xaridi shu davrda bo'lgan kartali mijozlar
+	measure 'Yangi Kartali Mijozlar' =
+			VAR _a = MIN ( DimSana[Sana] )
+			VAR _b = MAX ( DimSana[Sana] )
+			RETURN
+			    COUNTROWS (
+			        FILTER (
+			            DimMijoz,
+			            DimMijoz[MijozTuri] <> "Kartasiz"
+			                && DimMijoz[Birinchi Xarid] >= _a
+			                && DimMijoz[Birinchi Xarid] <= _b
+			        )
+			    ) + 0
+		formatString: #,0
+		displayFolder: 6. Chuqur tahlil
+		lineageTag: 90648f75-ec2f-4399-a401-4a4dc5b809b6
+
+	/// Ilgari ham xarid qilgan faol kartali mijozlar
+	measure 'Qaytgan Kartali Mijozlar' = [Faol Kartali Mijozlar] - [Yangi Kartali Mijozlar]
+		formatString: #,0
+		displayFolder: 6. Chuqur tahlil
+		lineageTag: b9eb2b44-5750-45a1-a8a7-c8972286418e
+
+	/// Mijozlar soni
+	measure 'RFM Mijozlar' = COUNTROWS ( DimMijoz )
+		formatString: #,0
+		displayFolder: 6. Chuqur tahlil
+		lineageTag: feae3664-7f5a-4c20-a016-8ed32668e824
+
+	/// Kartali mijozlar tushumidagi ulush
+	measure 'RFM Tushum Ulushi %' =
+			DIVIDE (
+			    [Umumiy Savdo],
+			    CALCULATE ( [Umumiy Savdo], REMOVEFILTERS ( DimMijoz ), DimMijoz[MijozTuri] <> "Kartasiz" )
+			)
+		formatString: 0.0%
+		displayFolder: 6. Chuqur tahlil
+		lineageTag: 03f37bc0-2b8e-425c-be94-a2909762cfad
+
+	measure 'O''rtacha Oxirgi Xarid (kun)' = AVERAGE ( DimMijoz[RFM Oxirgi Xarid (kun)] )
+		formatString: 0
+		displayFolder: 6. Chuqur tahlil
+		lineageTag: f2656315-8908-4d7d-a6b9-1347928b5349
+
+	/// 3 yildagi cheklar soni
+	measure 'O''rtacha Tashriflar' = AVERAGE ( DimMijoz[RFM Tashriflar] )
+		formatString: 0.0
+		displayFolder: 6. Chuqur tahlil
+		lineageTag: 89c9ae74-aa56-4a28-a728-7e297419d5bc
+
+	/// Scatter uchun: xodimning oylik o'sishi
+	measure 'Oylik O''sishi (xodim)' = DIVIDE ( SUM ( DimXodim[JoriyOylik] ) - SUM ( DimXodim[BirinchiOylik] ), SUM ( DimXodim[BirinchiOylik] ) )
+		formatString: 0.0%
+		displayFolder: 6. Chuqur tahlil
+		lineageTag: 88cf988c-1d37-4369-a3c3-d7d2601d9c32
+
+	/// Scatter uchun: staj, yil
+	measure 'Staj (xodim)' = AVERAGE ( DimXodim[Staj (Yil)] )
+		formatString: 0.0
+		displayFolder: 6. Chuqur tahlil
+		lineageTag: 5b0f6807-cf5c-4398-b5d7-61009d2044ae
+
+	/// Pearson r: staj va oylik o'sishi
+	measure 'Staj-Oylik Korrelyatsiyasi' =
+			VAR _t =
+			    ADDCOLUMNS (
+			        DimXodim,
+			        "@x", DimXodim[Staj (Yil)],
+			        "@y", DIVIDE ( DimXodim[JoriyOylik] - DimXodim[BirinchiOylik], DimXodim[BirinchiOylik] )
+			    )
+			VAR _mx = AVERAGEX ( _t, [@x] )
+			VAR _my = AVERAGEX ( _t, [@y] )
+			VAR _sxy = SUMX ( _t, ( [@x] - _mx ) * ( [@y] - _my ) )
+			VAR _sxx = SUMX ( _t, ( [@x] - _mx ) ^ 2 )
+			VAR _syy = SUMX ( _t, ( [@y] - _my ) ^ 2 )
+			RETURN DIVIDE ( _sxy, SQRT ( _sxx * _syy ) )
+		formatString: 0.00
+		displayFolder: 6. Chuqur tahlil
+		lineageTag: 841eec04-0a09-4627-9491-3aafcbf4313c
+
+	/// Har bir yil staj uchun oylik o'sishi, punkt (regressiya qiyaligi)
+	measure 'Yillik Oylik O''sishi (p.)' =
+			VAR _t =
+			    ADDCOLUMNS (
+			        DimXodim,
+			        "@x", DimXodim[Staj (Yil)],
+			        "@y", DIVIDE ( DimXodim[JoriyOylik] - DimXodim[BirinchiOylik], DimXodim[BirinchiOylik] )
+			    )
+			VAR _mx = AVERAGEX ( _t, [@x] )
+			VAR _my = AVERAGEX ( _t, [@y] )
+			VAR _sxy = SUMX ( _t, ( [@x] - _mx ) * ( [@y] - _my ) )
+			VAR _sxx = SUMX ( _t, ( [@x] - _mx ) ^ 2 )
+			VAR _syy = SUMX ( _t, ( [@y] - _my ) ^ 2 )
+			RETURN DIVIDE ( _sxy, _sxx ) * 100
+		formatString: 0.0
+		displayFolder: 6. Chuqur tahlil
+		lineageTag: 9ce0c3ab-a247-4c7e-ad8c-8f3ec619baaa
+
+	column Ustun
+		dataType: string
+		isHidden
+		lineageTag: ef075fce-d25c-4582-8f9f-b04999c49ec5
+		summarizeBy: none
+		sourceColumn: Ustun
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source = #table ( type table [Ustun = text], {} )
+
+	annotation PBI_ResultType = Table
+

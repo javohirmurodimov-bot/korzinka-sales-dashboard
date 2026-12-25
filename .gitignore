@@ -1,0 +1,9 @@
+/docs/
+/powerbi_backup_tz_1125/
+/powerbi/Korzinka_Dashboard.pbix
+/powerbi/Korzinka_Dashboard_brend.pbix
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+__pycache__/
+*.bak_tz
+~$*

@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "tx_mijoz",
+  "position": {
+    "x": 944,
+    "y": 934,
+    "z": 1800,
+    "width": 952,
+    "height": 122,
+    "tabOrder": 1800
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Xulosa: ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "11pt",
+                      "color": "#1F2A37"
+                    }
+                  },
+                  {
+                    "value": "Faol kartali mijozlar 1 469 dan 1 753 ga o'sdi, lekin deyarli hammasi qaytgan mijozlar: yangi mijozlar choragiga 1 469 dan 15 gacha kamaydi. O'sish mavjud mijozlar tez-tez kelganidan (yiliga 2,15 → 2,33 tashrif). Yangi mijoz jalb qilish to'xtagan — bu keyingi yillar o'sishi uchun asosiy xavf.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1F2A37"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EAF2FB'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

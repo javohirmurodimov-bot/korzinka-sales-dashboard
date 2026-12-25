@@ -1,0 +1,50 @@
+table 'O''lchov Selektori'
+	lineageTag: 8a07eb72-b165-4422-8caa-d771baa67bd8
+
+	column 'O''lchov Selektori'
+		lineageTag: ac9fb867-6f1c-4619-8013-ebc480b38913
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'O''lchov Selektori Tartib'
+
+		relatedColumnDetails
+			groupByColumn: 'O''lchov Selektori Maydonlar'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'O''lchov Selektori Maydonlar'
+		isHidden
+		lineageTag: 8a8ba121-3ac9-4894-a76f-a1ac18c3154c
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'O''lchov Selektori Tartib'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'O''lchov Selektori Tartib'
+		isHidden
+		formatString: 0
+		lineageTag: 72b9e9ff-0da1-4913-a226-1b1ed9f22c4d
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'O''lchov Selektori' = calculated
+		mode: import
+		source =
+				{
+				    ("Tushum", NAMEOF ( '_Measures'[Umumiy Savdo] ), 0),
+				    ("Miqdor", NAMEOF ( '_Measures'[Sotilgan Miqdor] ), 1),
+				    ("Cheklar", NAMEOF ( '_Measures'[Cheklar Soni] ), 2),
+				    ("Foyda", NAMEOF ( '_Measures'[Yalpi Foyda] ), 3)
+				}
+
+	annotation PBI_Id = c58f580815294a288612d00fee0422dc
+

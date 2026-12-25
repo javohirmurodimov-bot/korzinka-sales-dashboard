@@ -1,0 +1,152 @@
+table FactSotuv
+	lineageTag: 89247e05-0e51-4ee4-863a-e0a47f57f670
+
+	column SotuvID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9b92ea15-b574-4073-a7f1-cfc57e541628
+		summarizeBy: none
+		sourceColumn: SotuvID
+
+		annotation SummarizationSetBy = User
+
+	column ChekID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 97c67e8e-d762-42c8-a15b-0e974fdcca79
+		summarizeBy: none
+		sourceColumn: ChekID
+
+		annotation SummarizationSetBy = User
+
+	column Sana
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: fb89fc4f-d7d8-4e29-add1-f0776aa60926
+		summarizeBy: none
+		sourceColumn: Sana
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DokenID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1395bbb6-9c35-4676-9b04-5bc001bdbadc
+		summarizeBy: none
+		sourceColumn: DokenID
+
+		annotation SummarizationSetBy = User
+
+	column MahsulotID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ea43a193-e4a1-4799-9990-81760c21722c
+		summarizeBy: none
+		sourceColumn: MahsulotID
+
+		annotation SummarizationSetBy = User
+
+	column XodimID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cdd3445f-c0f4-4e27-9e56-9fa48de340f0
+		summarizeBy: none
+		sourceColumn: XodimID
+
+		annotation SummarizationSetBy = User
+
+	column MijozID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c881ccaf-59da-4d78-8349-b3565b4285e8
+		summarizeBy: none
+		sourceColumn: MijozID
+
+		annotation SummarizationSetBy = User
+
+	column Miqdor
+		dataType: int64
+		formatString: #,0
+		lineageTag: ae7b7a0f-d9e2-4538-80d5-059ab2642104
+		summarizeBy: sum
+		sourceColumn: Miqdor
+
+		annotation SummarizationSetBy = User
+
+	column BirlikNarx
+		dataType: int64
+		formatString: #,0
+		lineageTag: bbf305e3-d356-44d6-8c0d-47c361d216df
+		summarizeBy: none
+		sourceColumn: BirlikNarx
+
+		annotation SummarizationSetBy = User
+
+	column Chegirma
+		dataType: int64
+		formatString: #,0
+		lineageTag: c98251b7-879a-4636-b59a-021fbb234b6e
+		summarizeBy: sum
+		sourceColumn: Chegirma
+
+		annotation SummarizationSetBy = User
+
+	column JamiSumma
+		dataType: int64
+		formatString: #,0
+		lineageTag: f641064e-5300-4bed-a17b-5af57d8089ec
+		summarizeBy: sum
+		sourceColumn: JamiSumma
+
+		annotation SummarizationSetBy = User
+
+	column 'Xodim Ishda' =
+			-- 1 = sotuv xodim ishga kirgandan keyin yozilgan (kelishilgan 1-yo'l)
+			IF ( FactSotuv[Sana] >= RELATED ( DimXodim[IshgaKirganSana] ), 1, 0 )
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: eb7e2ac4-c741-4e16-906c-05e1a447f883
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Chegirma Darajasi Tartib' = ROUND ( DIVIDE ( FactSotuv[Chegirma], FactSotuv[Miqdor] * FactSotuv[BirlikNarx] ), 2 ) * 100
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cca1d1da-32e4-4b4f-abb7-5d4e5eec3a47
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Chegirma Darajasi' = FORMAT ( FactSotuv[Chegirma Darajasi Tartib], "0" ) & "%"
+		dataType: string
+		lineageTag: 6ff9540e-60e1-4b30-a7e5-aac231ba7c22
+		summarizeBy: none
+		sortByColumn: 'Chegirma Darajasi Tartib'
+
+		annotation SummarizationSetBy = User
+
+	partition FactSotuv = m
+		mode: import
+		source =
+				let
+				    Manba = Excel.Workbook ( File.Contents ( FaylYoli ), null, true ),
+				    Varaq = Manba{[Item = "FactSotuv", Kind = "Sheet"]}[Data],
+				    Sarlavha = Table.PromoteHeaders ( Varaq, [PromoteAllScalars = true] ),
+				    Turlar = Table.TransformColumnTypes ( Sarlavha, {{"SotuvID", Int64.Type}, {"ChekID", Int64.Type}, {"Sana", type date}, {"DokenID", Int64.Type}, {"MahsulotID", Int64.Type}, {"XodimID", Int64.Type}, {"MijozID", Int64.Type}, {"Miqdor", Int64.Type}, {"BirlikNarx", Int64.Type}, {"Chegirma", Int64.Type}, {"JamiSumma", Int64.Type}} )
+				in
+				    Turlar
+
+	annotation PBI_ResultType = Table
+

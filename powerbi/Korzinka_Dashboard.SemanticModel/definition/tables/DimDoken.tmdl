@@ -1,0 +1,69 @@
+table DimDoken
+	lineageTag: c76b040e-5e39-4635-853d-c5086302d284
+
+	column DokenID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c003e764-584c-4704-9d36-35563bebb3fa
+		summarizeBy: none
+		sourceColumn: DokenID
+
+		annotation SummarizationSetBy = User
+
+	column DokenNomi
+		dataType: string
+		lineageTag: 3eaa8bc7-0bab-4cb5-aa66-03b0f0c28fee
+		summarizeBy: none
+		sourceColumn: DokenNomi
+
+		annotation SummarizationSetBy = User
+
+	column Shahar
+		dataType: string
+		lineageTag: ed5f0089-163f-4160-be96-c7507c52c309
+		summarizeBy: none
+		sourceColumn: Shahar
+
+		annotation SummarizationSetBy = User
+
+	column Tuman
+		dataType: string
+		lineageTag: fa363501-dd91-4c54-94ee-61c31d231c2e
+		summarizeBy: none
+		sourceColumn: Tuman
+
+		annotation SummarizationSetBy = User
+
+	column Format
+		dataType: string
+		lineageTag: 40954319-3068-4991-aafa-5be033533fab
+		summarizeBy: none
+		sourceColumn: Format
+
+		annotation SummarizationSetBy = User
+
+	column OchilganSana
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: aa1594b8-498e-4d3c-9402-ddba1a0144c1
+		summarizeBy: none
+		sourceColumn: OchilganSana
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition DimDoken = m
+		mode: import
+		source =
+				let
+				    Manba = Excel.Workbook ( File.Contents ( FaylYoli ), null, true ),
+				    Varaq = Manba{[Item = "DimDoken", Kind = "Sheet"]}[Data],
+				    Sarlavha = Table.PromoteHeaders ( Varaq, [PromoteAllScalars = true] ),
+				    Turlar = Table.TransformColumnTypes ( Sarlavha, {{"DokenID", Int64.Type}, {"DokenNomi", type text}, {"Shahar", type text}, {"Tuman", type text}, {"Format", type text}, {"OchilganSana", type date}} )
+				in
+				    Turlar
+
+	annotation PBI_ResultType = Table
+

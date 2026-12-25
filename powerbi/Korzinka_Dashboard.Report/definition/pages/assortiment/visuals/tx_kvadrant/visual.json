@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "tx_kvadrant",
+  "position": {
+    "x": 24,
+    "y": 884,
+    "z": 900,
+    "width": 900,
+    "height": 172,
+    "tabOrder": 900
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Xulosa: ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "12pt",
+                      "color": "#1F2A37"
+                    }
+                  },
+                  {
+                    "value": "Go'sht eng ko'p tushum beradi (2 954 mln), lekin marjasi 18,5% — tarmoqdan (23,9%) past: oqim tovari, narx yoki yetkazib beruvchi shartini ko'rib chiqish kerak. Meva-sabzavot eng foydali (33,7%), ammo tushumi o'rtachadan past: javon joyi va aksiyani shu yerga. Non (29,9%) — yagona \"yulduz\": ham ko'p sotiladi, ham foydali. Bolalar mahsulotlari ikkala ko'rsatkichda past (619 mln, 18,0%).",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#1F2A37"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EAF2FB'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

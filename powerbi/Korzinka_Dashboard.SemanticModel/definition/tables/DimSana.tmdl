@@ -1,0 +1,117 @@
+table DimSana
+	lineageTag: 696dc0ec-383d-40a6-8452-5d6c83b211db
+	dataCategory: Time
+
+	column Sana
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: d77f6c38-794c-444b-ae46-aa6520034e0f
+		summarizeBy: none
+		sourceColumn: Sana
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Yil
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f81134e-fe10-496b-959a-41c1454d2137
+		summarizeBy: none
+		sourceColumn: Yil
+
+		annotation SummarizationSetBy = User
+
+	column Chorak
+		dataType: string
+		lineageTag: ee0dd83f-2984-493c-b426-864a1de12061
+		summarizeBy: none
+		sourceColumn: Chorak
+
+		annotation SummarizationSetBy = User
+
+	column Oy
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 29b06051-38ba-4bab-976f-2eaf52ec2818
+		summarizeBy: none
+		sourceColumn: Oy
+
+		annotation SummarizationSetBy = User
+
+	column OyNomi
+		dataType: string
+		lineageTag: 6463f581-9e92-408b-8eca-683279b1342e
+		summarizeBy: none
+		sourceColumn: OyNomi
+		sortByColumn: Oy
+
+		annotation SummarizationSetBy = User
+
+	column YilOy
+		dataType: string
+		lineageTag: 060bfba3-1193-4fa8-b90c-801acf61f53a
+		summarizeBy: none
+		sourceColumn: YilOy
+
+		annotation SummarizationSetBy = User
+
+	column HaftaKuni
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 499e9579-0d30-43b0-9be1-95b1a1789a2d
+		summarizeBy: none
+		sourceColumn: HaftaKuni
+
+		annotation SummarizationSetBy = User
+
+	column HaftaKuniNomi
+		dataType: string
+		lineageTag: 35ca9f06-4b1e-4ed8-88fb-e64d40be35cc
+		summarizeBy: none
+		sourceColumn: HaftaKuniNomi
+		sortByColumn: HaftaKuni
+
+		annotation SummarizationSetBy = User
+
+	column DamOlishKuni
+		dataType: string
+		lineageTag: 512f880d-096f-47d9-94fa-eac3e4ceac2c
+		summarizeBy: none
+		sourceColumn: DamOlishKuni
+
+		annotation SummarizationSetBy = User
+
+	column 'Chorak Tartib' = DimSana[Yil] * 10 + VALUE ( RIGHT ( DimSana[Chorak], 1 ) )
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0887e404-68ae-4e3c-b750-25506e45ad09
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column YilChorak = DimSana[Yil] & " " & DimSana[Chorak]
+		dataType: string
+		lineageTag: a3c925ab-cc81-4f75-b6ea-98dfdcd985b9
+		summarizeBy: none
+		sortByColumn: 'Chorak Tartib'
+
+		annotation SummarizationSetBy = User
+
+	partition DimSana = m
+		mode: import
+		source =
+				let
+				    Manba = Excel.Workbook ( File.Contents ( FaylYoli ), null, true ),
+				    Varaq = Manba{[Item = "DimSana", Kind = "Sheet"]}[Data],
+				    Sarlavha = Table.PromoteHeaders ( Varaq, [PromoteAllScalars = true] ),
+				    Turlar = Table.TransformColumnTypes ( Sarlavha, {{"Sana", type date}, {"Yil", Int64.Type}, {"Chorak", type text}, {"Oy", Int64.Type}, {"OyNomi", type text}, {"YilOy", type text}, {"HaftaKuni", Int64.Type}, {"HaftaKuniNomi", type text}, {"DamOlishKuni", type text}} )
+				in
+				    Turlar
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,124 @@
+table DimXodim
+	lineageTag: 3efe1abd-afe5-42f8-ac04-858324c5200c
+
+	column XodimID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c904327e-c66e-4265-b72d-72d0704188a0
+		summarizeBy: none
+		sourceColumn: XodimID
+
+		annotation SummarizationSetBy = User
+
+	column IsmFamiliya
+		dataType: string
+		lineageTag: d44819c8-e797-4666-8290-f4ac3072cebb
+		summarizeBy: none
+		sourceColumn: IsmFamiliya
+
+		annotation SummarizationSetBy = User
+
+	column DokenID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f5eae938-bb89-4c7a-8fbc-f12ba3d56c52
+		summarizeBy: none
+		sourceColumn: DokenID
+
+		annotation SummarizationSetBy = User
+
+	column Lavozim
+		dataType: string
+		lineageTag: 49ce17ab-c8bf-4b5f-807e-04e2288551e2
+		summarizeBy: none
+		sourceColumn: Lavozim
+
+		annotation SummarizationSetBy = User
+
+	column IshgaKirganSana
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: c8e78699-0069-42ff-9e7f-713d2772542e
+		summarizeBy: none
+		sourceColumn: IshgaKirganSana
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column BirinchiOylik
+		dataType: int64
+		formatString: #,0
+		lineageTag: a712be1d-b487-436b-866b-6b3b26ed9f08
+		summarizeBy: none
+		sourceColumn: BirinchiOylik
+
+		annotation SummarizationSetBy = User
+
+	column JoriyOylik
+		dataType: int64
+		formatString: #,0
+		lineageTag: d9fe70b3-9c39-4f7c-90de-66e4416ef92f
+		summarizeBy: none
+		sourceColumn: JoriyOylik
+
+		annotation SummarizationSetBy = User
+
+	column 'Staj (Yil)' =
+			VAR _oxirgiSana = MAX ( DimSana[Sana] )  -- data oxiri: 2025-12-31
+			RETURN YEARFRAC ( DimXodim[IshgaKirganSana], _oxirgiSana )
+		dataType: double
+		formatString: 0.0
+		lineageTag: 00bf9190-2de8-4741-9953-9587c8e9a8c6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Staj Guruhi Tartib' =
+			VAR _s = DimXodim[Staj (Yil)]
+			RETURN SWITCH ( TRUE (), _s < 1, 1, _s < 2, 2, _s < 3, 3, 4 )
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: de681109-6bf1-4e4f-aee6-9420438c142c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Staj Guruhi' = SWITCH ( DimXodim[Staj Guruhi Tartib], 1, "0-1 yil", 2, "1-2 yil", 3, "2-3 yil", "3+ yil" )
+		dataType: string
+		lineageTag: 8d50e06f-86a0-4a89-b182-fa290aebfc33
+		summarizeBy: none
+		sortByColumn: 'Staj Guruhi Tartib'
+
+		annotation SummarizationSetBy = User
+
+	column 'Do''kon' = LOOKUPVALUE ( DimDoken[DokenNomi], DimDoken[DokenID], DimXodim[DokenID] )
+		dataType: string
+		lineageTag: b7ec34d1-a137-4ccf-b187-9354cdc97484
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column Xodim = DimXodim[IsmFamiliya] & " (#" & DimXodim[XodimID] & ")"
+		dataType: string
+		lineageTag: f4bac88a-79c9-40d0-850f-0cabab5b4e6b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	partition DimXodim = m
+		mode: import
+		source =
+				let
+				    Manba = Excel.Workbook ( File.Contents ( FaylYoli ), null, true ),
+				    Varaq = Manba{[Item = "DimXodim", Kind = "Sheet"]}[Data],
+				    Sarlavha = Table.PromoteHeaders ( Varaq, [PromoteAllScalars = true] ),
+				    Turlar = Table.TransformColumnTypes ( Sarlavha, {{"XodimID", Int64.Type}, {"IsmFamiliya", type text}, {"DokenID", Int64.Type}, {"Lavozim", type text}, {"IshgaKirganSana", type date}, {"BirinchiOylik", Int64.Type}, {"JoriyOylik", Int64.Type}} )
+				in
+				    Turlar
+
+	annotation PBI_ResultType = Table
+
